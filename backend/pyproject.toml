@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# B008: FastAPI's standard pattern for Depends() in defaults
+# B904: harmless in API handlers that re-raise as HTTPException
+# UP007: keep Optional[X]/Union style where convenient
+ignore = ["E501", "B008", "B904", "UP007"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
